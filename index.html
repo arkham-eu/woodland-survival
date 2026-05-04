@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Woodland Survival — Bushcraft & Survival School in Southern Portugal</title>
+<meta name="description" content="The first bushcraft and survival school in Southern Portugal. Hands-on courses with Tom Kaltenbach in the Baixo Alentejo since 2016." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<script>
+  window.tailwind = window.tailwind || {};
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          moss: { 50:'#f4f7f2', 100:'#e6ede0', 200:'#cbdac0', 300:'#a3bf94', 400:'#7aa168', 500:'#5a854a', 600:'#446a37', 700:'#37552e', 800:'#2e4427', 900:'#1a2818', 950:'#0e1810' },
+          ember: { 400:'#e9b873', 500:'#d49a4f', 600:'#b87a35' },
+          bark: '#1f1815',
+          bone: '#f5f1e8'
+        },
+        fontFamily: { serif: ['Fraunces','serif'], sans: ['Inter','system-ui','sans-serif'] }
+      }
+    }
+  };
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="styles.css" />
+<script defer src="site.js"></script>
+</head>
+<body class="grain">
+
+<!-- NAV -->
+<header id="top" class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-moss-950/70 border-b border-moss-800/50">
+  <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2 group">
+      <svg class="w-7 h-7 text-moss-400 group-hover:text-ember-500 transition-colors" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2L4 14h4l-3 7 7-5 7 5-3-7h4z"/>
+      </svg>
+      <span class="font-serif text-lg tracking-wide">Woodland Survival</span>
+    </a>
+    <ul class="hidden lg:flex items-center gap-8 text-sm text-moss-100/80">
+      <li><a href="#courses" class="hover:text-ember-400 transition">Courses</a></li>
+      <li><a href="#schedule" class="hover:text-ember-400 transition">Schedule</a></li>
+      <li><a href="#about" class="hover:text-ember-400 transition">About</a></li>
+      <li><a href="#videos" class="hover:text-ember-400 transition">Videos</a></li>
+      <li><a href="#testimonial" class="hover:text-ember-400 transition">Stories</a></li>
+      <li><a href="#contact" class="hover:text-ember-400 transition">Contact</a></li>
+    </ul>
+    <a href="#contact" class="hidden md:inline-flex items-center gap-2 bg-ember-500 hover:bg-ember-400 text-bark px-5 py-2.5 rounded-full text-sm font-medium transition">
+      Book a course
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </a>
+    <button id="menu-btn" class="lg:hidden text-moss-100">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </nav>
+  <div id="mobile-menu" class="hidden lg:hidden px-6 pb-4 border-t border-moss-800/50">
+    <ul class="flex flex-col gap-3 pt-4 text-moss-100/90">
+      <li><a href="#courses" class="block py-1">Courses</a></li>
+      <li><a href="#schedule" class="block py-1">Schedule</a></li>
+      <li><a href="#about" class="block py-1">About</a></li>
+      <li><a href="#videos" class="block py-1">Videos</a></li>
+      <li><a href="#testimonial" class="block py-1">Stories</a></li>
+      <li><a href="#contact" class="block py-1">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-bg relative min-h-screen flex items-center pt-24 pb-32 overflow-hidden">
+  <!-- Background image -->
+  <div class="absolute inset-0 z-0">
+    <img src="https://www.woodland-survival.com/wp-content/uploads/2024/04/20211031_122004-scaled.jpg"
+         alt="Forest landscape in Baixo Alentejo"
+         class="w-full h-full object-cover opacity-30" loading="eager"/>
+    <div class="absolute inset-0 bg-gradient-to-b from-moss-950/60 via-moss-950/70 to-moss-950"></div>
+    <!-- Mist layers -->
+    <div class="mist absolute -top-20 left-0 w-[120%] h-64 bg-gradient-to-b from-moss-700/20 to-transparent blur-3xl"></div>
+    <div class="mist absolute bottom-20 right-0 w-[110%] h-48 bg-gradient-to-t from-ember-500/10 to-transparent blur-3xl" style="animation-delay:-8s"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-7">
+      <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-ember-400 mb-6">
+        <span class="w-8 h-px bg-ember-400"></span>
+        Since 2016 · Baixo Alentejo, Portugal
+      </span>
+      <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.05] tracking-tight glow">
+        Re-learn the
+        <span class="italic text-ember-400">old language</span>
+        of the wild.
+      </h1>
+      <p class="mt-8 text-lg md:text-xl text-moss-100/80 max-w-2xl leading-relaxed">
+        The first bushcraft and survival school in Southern Portugal. Hands-on courses guided by Tom Kaltenbach — small groups, real fire, real shelter, real skills you keep for life.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#courses" class="group inline-flex items-center gap-2 bg-ember-500 hover:bg-ember-400 text-bark px-7 py-3.5 rounded-full font-medium transition">
+          Explore courses
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+        <a href="#schedule" class="inline-flex items-center gap-2 border border-moss-400/40 hover:border-ember-400 hover:text-ember-400 text-moss-100 px-7 py-3.5 rounded-full font-medium transition">
+          2026 schedule
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="mt-16 grid grid-cols-3 gap-8 max-w-xl">
+        <div>
+          <div class="font-serif text-3xl text-ember-400">8</div>
+          <div class="text-xs uppercase tracking-wider text-moss-100/60 mt-1">Max group size</div>
+        </div>
+        <div>
+          <div class="font-serif text-3xl text-ember-400">25 ha</div>
+          <div class="text-xs uppercase tracking-wider text-moss-100/60 mt-1">Wild basecamp</div>
+        </div>
+        <div>
+          <div class="font-serif text-3xl text-ember-400">10+ yrs</div>
+          <div class="text-xs uppercase tracking-wider text-moss-100/60 mt-1">Teaching</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 relative hidden lg:block">
+      <div class="relative">
+        <div class="absolute -inset-4 bg-gradient-to-tr from-ember-500/20 to-moss-500/20 blur-2xl rounded-3xl"></div>
+        <img src="https://www.woodland-survival.com/wp-content/uploads/2024/04/20240402_140041-1024x768.jpg"
+             alt="Bushcraft skills in practice"
+             class="relative rounded-3xl shadow-2xl border border-moss-700/50"/>
+        <div class="absolute -bottom-6 -left-6 bg-moss-950/95 backdrop-blur border border-moss-700 rounded-2xl p-5 max-w-[220px]">
+          <div class="text-xs uppercase tracking-wider text-ember-400 mb-1">Languages</div>
+          <div class="text-sm text-moss-100">English · Portuguese · German <span class="text-moss-100/50">(private)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tree silhouette bottom -->
+  <div class="absolute bottom-0 inset-x-0 h-24 trees z-10"></div>
+</section>
+
+<!-- MARQUEE -->
+<section class="bg-moss-950 border-y border-moss-800/50 overflow-hidden py-6">
+  <div class="flex marquee-track whitespace-nowrap">
+    <div class="flex items-center gap-12 px-6 font-serif text-2xl text-moss-300/40">
+      <span>Tracking</span><span>·</span>
+      <span>Firecraft</span><span>·</span>
+      <span class="italic text-ember-500/60">Shelter</span><span>·</span>
+      <span>Wild edibles</span><span>·</span>
+      <span>Tool-making</span><span>·</span>
+      <span class="italic text-ember-500/60">Awareness</span><span>·</span>
+      <span>Water</span><span>·</span>
+      <span>Navigation</span><span>·</span>
+      <span class="italic text-ember-500/60">Mysticism</span><span>·</span>
+      <span>Lakeside</span><span>·</span>
+    </div>
+    <div class="flex items-center gap-12 px-6 font-serif text-2xl text-moss-300/40" aria-hidden="true">
+      <span>Tracking</span><span>·</span>
+      <span>Firecraft</span><span>·</span>
+      <span class="italic text-ember-500/60">Shelter</span><span>·</span>
+      <span>Wild edibles</span><span>·</span>
+      <span>Tool-making</span><span>·</span>
+      <span class="italic text-ember-500/60">Awareness</span><span>·</span>
+      <span>Water</span><span>·</span>
+      <span>Navigation</span><span>·</span>
+      <span class="italic text-ember-500/60">Mysticism</span><span>·</span>
+      <span>Lakeside</span><span>·</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-32 relative">
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-16 items-center">
+    <div class="lg:col-span-5 reveal">
+      <div class="relative">
+        <img src="https://www.woodland-survival.com/wp-content/uploads/2024/04/20191127_124421-1536x1152-1-1024x768.jpg"
+             alt="Wilderness moment"
+             class="rounded-3xl shadow-xl border border-moss-800"/>
+        <img src="https://www.woodland-survival.com/wp-content/uploads/2024/04/Opuntia-1024x740.jpg"
+             alt="Wild plants"
+             class="absolute -bottom-12 -right-8 w-2/3 rounded-2xl shadow-2xl border-4 border-moss-950 hidden md:block"/>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 reveal">
+      <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-ember-400 mb-6">
+        <span class="w-8 h-px bg-ember-400"></span>
+        About the school
+      </span>
+      <h2 class="font-serif text-4xl md:text-6xl leading-tight tracking-tight">
+        Nature isn't an obstacle.
+        <span class="italic text-moss-300">It's a relationship.</span>
+      </h2>
+      <p class="mt-8 text-lg text-moss-100/75 leading-relaxed">
+        We are the first bushcraft and survival school in Southern Portugal, operating in the wild Baixo Alentejo region since 2016. Our courses are built on a simple idea: to truly survive — and thrive — out there, you have to <em class="text-ember-400 not-italic">become part</em> of the natural environment again.
+      </p>
+      <p class="mt-5 text-lg text-moss-100/75 leading-relaxed">
+        That means slowing down. Listening. Reading the land, the weather, the tracks. We teach in small groups (max 8 people) so every participant gets real, hands-on time with fire, blade, shelter, water, and the wild around them.
+      </p>
+
+      <div class="mt-10 grid sm:grid-cols-2 gap-6">
+        <div class="flex gap-4">
+          <div class="w-10 h-10 rounded-full bg-moss-800 flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-ember-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.24 17 7.2c.5 1.067.5 2.345.5 3.45 0 2.755-1.045 5.205-2.843 7.007z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg text-moss-100">Real fire, no shortcuts</h3>
+            <p class="text-sm text-moss-100/65 mt-1">Friction, flint and steel, ferro rod — your hands learn what your phone can't.</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="w-10 h-10 rounded-full bg-moss-800 flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-ember-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg text-moss-100">25-hectare basecamp</h3>
+            <p class="text-sm text-moss-100/65 mt-1">A wild stream, oaks, scrub — natural materials at your fingertips.</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="w-10 h-10 rounded-full bg-moss-800 flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-ember-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg text-moss-100">Max 8 people</h3>
+            <p class="text-sm text-moss-100/65 mt-1">Small groups so the teaching stays personal and the camp stays quiet.</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="w-10 h-10 rounded-full bg-moss-800 flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-ember-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg text-moss-100">English, PT & DE</h3>
+            <p class="text-sm text-moss-100/65 mt-1">All courses in English. Portuguese & German on private bookings.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="py-32 bg-moss-950/50 relative">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+      <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-ember-400 mb-6">
+        <span class="w-8 h-px bg-ember-400"></span>
+        The seven courses
+        <span class="w-8 h-px bg-ember-400"></span>
+      </span>
+      <h2 class="font-serif text-4xl md:text-6xl leading-tight tracking-tight">
+        Choose your <span class="italic text-ember-400">depth</span>.
+      </h2>
+      <p class="mt-6 text-lg text-moss-100/70">
+        From a two-day taste of the wild to a four-day deep-dive in mysticism, every course is taught hands-on at our basecamp in Baixo Alentejo.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Survival Intro -->
+      <a href="survival-intro.html" class="course-card group bg-moss-900/60 border border-moss-800 rounded-3xl p-8 reveal block">
+        <div class="flex items-start justify-between mb-6">
+          <span class="text-xs uppercase tracking-wider text-ember-400">2 days · 1 night</span>
+          <span class="font-serif text-2xl text-ember-400">€125</span>
+        </div>
+        <h3 class="font-serif text-2xl mb-3 group-hover:text-ember-400 transition">Survival Intro</h3>
+        <p class="text-moss-100/70 text-sm leading-relaxed mb-6">A two-day intensive course with one overnight stay — the essential wilderness skills for those with limited time.</p>
+        <div class="text-xs text-moss-300/70 space-y-1 mb-6">
+          <div>· March 28–29, 2026</div>
+          <div>· July 4–5, 2026</div>
+        </div>
+        <span class="inline-flex items-center gap-2 text-ember-400 group-hover:text-ember-500 text-sm font-medium">
+          Learn more
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </span>
+      </a>
+
+      <!-- Nature Awareness -->
+      <a href="nature-awareness.html" class="course-card group bg-moss-900/60 border border-moss-800 rounded-3xl p-8 reveal block">
+        <div class="flex items-start justify-between mb-6">
+          <span class="text-xs uppercase tracking-wider text-ember-400">2 days · 1 night</span>
+          <span class="font-serif text-2xl text-ember-400">€125</span>
+        </div>
+        <h3 class="font-serif text-2xl mb-3 group-hover:text-ember-400 transition">Nature Awareness</h3>
+        <p class="text-moss-100/70 text-sm leading-relaxed mb-6">Open up your senses. Move silently through nature without alerting animals, read landscapes, and learn how the wild communicates.</p>
+        <ul class="text-xs text-moss-300/70 space-y-1 mb-6">
+          <li>· Silent movement & awareness</li>
+          <li>· Universal animal communication</li>
+          <li>· Track identification & aging</li>
+        </ul>
+        <span class="inline-flex items-center gap-2 text-ember-400 group-hover:text-ember-500 text-sm font-medium">
+          Learn more
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </span>
+      </a>
+
+      <!-- Survival 1 -->
+      <a href="survival-1.html" class="course-card group bg-moss-900/60 border border-moss-800 rounded-3xl p-8 reveal block">
+        <div class="flex items-start justify-between mb-6">
+          <span class="text-xs uppercase tracking-wider text-ember-400">4 days</span>
+          <span class="font-serif text-2xl text-ember-400">€250</span>
+        </div>
+        <h3 class="font-serif text-2xl mb-3 group-hover:text-ember-400 transition">Survival 1 — Basic</h3>
+        <p class="text-moss-100/70 text-sm leading-relaxed mb-6">The fundamentals to manage a survival situation until rescue or return to civilization. Psychology, fire, water, shelter, food.</p>
+        <ul class="text-xs text-moss-300/70 space-y-1 mb-6">
+          <li>· Survival psychology & strategy</li>
+          <li>· Orientation & navigation</li>
+          <li>· Shelter, water, fire-by-friction</li>
+          <li>· Foraging & wildlife tracking</li>
+        </ul>
+        <div class="text-xs text-moss-300/70 mb-6">May 1–4, 2026</div>
+        <span class="inline-flex items-center gap-2 text-ember-400 group-hover:text-ember-500 text-sm font-medium">
+          Learn more
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </span>
+      </a>
+
+      <!-- Survival 2 -->
+      <a href="survival-2.html" class="course-card group bg-moss-900/60 border border-moss-800 rounded-3xl p-8 reveal block">
+        <div class="flex items-start justify-between mb-6">
+          <span class="text-xs uppercase tracking-wider text-ember-400">4 days · advanced</span>
+          <span class="font-serif text-2xl text-ember-400">€250</span>
+        </div>
+        <h3 class="font-serif text-2xl mb-3 group-hover:text-ember-400 transition">Survival 2 — Advanced</h3>
+        <p class="text-moss-100/70 text-sm leading-relaxed mb-6">Move beyond surviving — learn to thrive. Advanced shelter, primitive hunting, hide tanning, smoking meat, bow-making and more.</p>
+        <ul class="text-xs text-moss-300/70 space-y-1 mb-6">
+          <li>· Tool crafting & primitive hunting</li>
+          <li>· Hide tanning, meat smoking</li>
+          <li>· Bow-making, adhesives, bark-work</li>
+          <li>· Advanced knots</li>
+        </ul>
+        <div class="text-xs text-moss-300/70 mb-6">May 6–9, 2026</div>
+        <span class="inline-flex items-center gap-2 text-ember-400 group-hover:text-ember-500 text-sm font-medium">
+          Learn more
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </span>
+      </a>
+
+      <!-- Bushcraft -->
+      <a href="bushcraft.html" class="course-card group bg-moss-900/60 border border-moss-800 rounded-3xl p-8 reveal block">
+        <div class="flex items-start justify-between mb-6">
+          <span class="text-xs uppercase tracking-wider text-ember-400">4 days</span>
+          <span class="font-serif text-2xl text-ember-400">€250</span>
+        </div>
+        <h3 class="font-serif text-2xl mb-3 group-hover:text-ember-400 transition">Bushcraft</h3>
+        <p class="text-moss-100/70 text-sm leading-relaxed mb-6">Live off the land. Stone-, bone- and wood-working alongside campcraft, basketry, and building a clay oven from scratch.</p>
+        <ul class="text-xs text-moss-300/70 space-y-1 mb-6">
+          <li>· Stone knives & axes</li>
+          <li>· Spears, atlatls, traps</li>
+          <li>· Coiled baskets, pack frames, nets</li>
+          <li>· Clay oven & firecraft</li>
+        </ul>
+        <div class="text-xs text-moss-300/70 space-y-1 mb-6">
+          <div>· April 9–12, 2026</div>
+          <div>· June 4–7, 2026</div>
+        </div>
+        <span class="inline-flex items-center gap-2 text-ember-400 group-hover:text-ember-500 text-sm font-medium">
+          Learn more
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </span>
+      </a>
+
+      <!-- Lakeside -->
+      <a href="lakeside-survival.html" class="course-card group bg-moss-900/60 border border-moss-800 rounded-3xl p-8 reveal block">
+        <div class="flex items-start justify-between mb-6">
+          <span class="text-xs uppercase tracking-wider text-ember-400">4 days · waterfront</span>
+          <span class="font-serif text-2xl text-ember-400">€250</span>
+        </div>
+        <h3 class="font-serif text-2xl mb-3 group-hover:text-ember-400 transition">Lakeside Survival</h3>
+        <p class="text-moss-100/70 text-sm leading-relaxed mb-6">At the Sta Clara dam: rafts, primitive canoes, water rescue (with an ex-coastwatch lifeguard), and the full toolkit of primitive fishing.</p>
+        <ul class="text-xs text-moss-300/70 space-y-1 mb-6">
+          <li>· Salvage & water rescue</li>
+          <li>· Rafts and survival canoes</li>
+          <li>· Primitive fishing hooks</li>
+          <li>· Nets, Hawaiian slings, spears</li>
+        </ul>
+        <div class="text-xs text-moss-300/70 mb-6">July 16–19, 2026</div>
+        <span class="inline-flex items-center gap-2 text-ember-400 group-hover:text-ember-500 text-sm font-medium">
+          Learn more
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </span>
+      </a>
+
+      <!-- Nature Mysticism -->
+      <a href="nature-mysticism.html" class="course-card group bg-gradient-to-br from-moss-900/80 to-bark/60 border border-ember-500/30 rounded-3xl p-8 reveal lg:col-span-3 md:col-span-2 block">
+        <div class="grid md:grid-cols-3 gap-8 items-center">
+          <div class="md:col-span-2">
+            <div class="flex items-start gap-4 mb-4">
+              <span class="text-xs uppercase tracking-wider text-ember-400">4 days · deep-dive</span>
+              <span class="text-xs uppercase tracking-wider text-ember-400/70">Featured</span>
+            </div>
+            <h3 class="font-serif text-3xl md:text-4xl mb-3 group-hover:text-ember-400 transition">Nature Mysticism</h3>
+            <p class="text-moss-100/75 leading-relaxed mb-4">
+              Deepen your connection with the natural world through immersion and contemplative practice. Energy work, drum journeys and sweat lodge ceremonies sit alongside indigenous techniques for reading the land — and finding water through deeper attunement with it.
+            </p>
+            <span class="inline-flex items-center gap-2 text-ember-400 group-hover:text-ember-500 text-sm font-medium">
+              Learn more
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </span>
+          </div>
+          <div class="text-center md:text-right">
+            <div class="font-serif text-5xl text-ember-400">€250</div>
+            <div class="text-xs text-moss-300 mt-1 uppercase tracking-wider">4 days</div>
+            <div class="text-xs text-moss-300/70 mt-3">Dates on request</div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <p class="text-center text-sm text-moss-300/60 mt-10">All courses include food, materials, and on-site camping.</p>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule" class="py-32 relative">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-ember-400 mb-6">
+        <span class="w-8 h-px bg-ember-400"></span>
+        2026 schedule
+        <span class="w-8 h-px bg-ember-400"></span>
+      </span>
+      <h2 class="font-serif text-4xl md:text-6xl leading-tight tracking-tight">
+        Pick your <span class="italic text-ember-400">date</span>.
+      </h2>
+    </div>
+
+    <div class="reveal">
+      <div class="bg-moss-900/40 border border-moss-800 rounded-3xl overflow-hidden">
+        <div class="hidden md:grid grid-cols-12 gap-4 px-8 py-4 text-xs uppercase tracking-wider text-moss-300/60 border-b border-moss-800">
+          <div class="col-span-5">Course</div>
+          <div class="col-span-4">Dates</div>
+          <div class="col-span-2">Price</div>
+          <div class="col-span-1 text-right">Book</div>
+        </div>
+
+        <!-- Rows -->
+        <div class="divide-y divide-moss-800">
+          <a href="survival-intro.html" class="grid md:grid-cols-12 gap-4 px-8 py-6 items-center hover:bg-moss-900/40 transition group">
+            <div class="md:col-span-5"><h4 class="font-serif text-xl group-hover:text-ember-400 transition">Survival Intro</h4><p class="text-xs text-moss-300/60 mt-1 md:hidden">2 days · €125</p></div>
+            <div class="md:col-span-4 text-moss-100/80">March 28–29, 2026</div>
+            <div class="md:col-span-2 font-serif text-ember-400 text-lg hidden md:block">€125</div>
+            <div class="md:col-span-1 md:text-right"><span class="text-ember-400 group-hover:text-ember-500 text-sm">Book →</span></div>
+          </a>
+          <a href="bushcraft.html" class="grid md:grid-cols-12 gap-4 px-8 py-6 items-center hover:bg-moss-900/40 transition group">
+            <div class="md:col-span-5"><h4 class="font-serif text-xl group-hover:text-ember-400 transition">Bushcraft</h4><p class="text-xs text-moss-300/60 mt-1 md:hidden">4 days · €250</p></div>
+            <div class="md:col-span-4 text-moss-100/80">April 9–12, 2026</div>
+            <div class="md:col-span-2 font-serif text-ember-400 text-lg hidden md:block">€250</div>
+            <div class="md:col-span-1 md:text-right"><span class="text-ember-400 group-hover:text-ember-500 text-sm">Book →</span></div>
+          </a>
+          <a href="survival-1.html" class="grid md:grid-cols-12 gap-4 px-8 py-6 items-center hover:bg-moss-900/40 transition group">
+            <div class="md:col-span-5"><h4 class="font-serif text-xl group-hover:text-ember-400 transition">Survival 1 — Basic</h4><p class="text-xs text-moss-300/60 mt-1 md:hidden">4 days · €250</p></div>
+            <div class="md:col-span-4 text-moss-100/80">May 1–4, 2026</div>
+            <div class="md:col-span-2 font-serif text-ember-400 text-lg hidden md:block">€250</div>
+            <div class="md:col-span-1 md:text-right"><span class="text-ember-400 group-hover:text-ember-500 text-sm">Book →</span></div>
+          </a>
+          <a href="survival-2.html" class="grid md:grid-cols-12 gap-4 px-8 py-6 items-center hover:bg-moss-900/40 transition group">
+            <div class="md:col-span-5"><h4 class="font-serif text-xl group-hover:text-ember-400 transition">Survival 2 — Advanced</h4><p class="text-xs text-moss-300/60 mt-1 md:hidden">4 days · €250</p></div>
+            <div class="md:col-span-4 text-moss-100/80">May 6–9, 2026</div>
+            <div class="md:col-span-2 font-serif text-ember-400 text-lg hidden md:block">€250</div>
+            <div class="md:col-span-1 md:text-right"><span class="text-ember-400 group-hover:text-ember-500 text-sm">Book →</span></div>
+          </a>
+          <a href="bushcraft.html" class="grid md:grid-cols-12 gap-4 px-8 py-6 items-center hover:bg-moss-900/40 transition group">
+            <div class="md:col-span-5"><h4 class="font-serif text-xl group-hover:text-ember-400 transition">Bushcraft</h4><p class="text-xs text-moss-300/60 mt-1 md:hidden">4 days · €250</p></div>
+            <div class="md:col-span-4 text-moss-100/80">June 4–7, 2026</div>
+            <div class="md:col-span-2 font-serif text-ember-400 text-lg hidden md:block">€250</div>
+            <div class="md:col-span-1 md:text-right"><span class="text-ember-400 group-hover:text-ember-500 text-sm">Book →</span></div>
+          </a>
+          <a href="survival-intro.html" class="grid md:grid-cols-12 gap-4 px-8 py-6 items-center hover:bg-moss-900/40 transition group">
+            <div class="md:col-span-5"><h4 class="font-serif text-xl group-hover:text-ember-400 transition">Survival Intro</h4><p class="text-xs text-moss-300/60 mt-1 md:hidden">2 days · €125</p></div>
+            <div class="md:col-span-4 text-moss-100/80">July 4–5, 2026</div>
+            <div class="md:col-span-2 font-serif text-ember-400 text-lg hidden md:block">€125</div>
+            <div class="md:col-span-1 md:text-right"><span class="text-ember-400 group-hover:text-ember-500 text-sm">Book →</span></div>
+          </a>
+          <a href="lakeside-survival.html" class="grid md:grid-cols-12 gap-4 px-8 py-6 items-center hover:bg-moss-900/40 transition group">
+            <div class="md:col-span-5"><h4 class="font-serif text-xl group-hover:text-ember-400 transition">Lakeside Survival</h4><p class="text-xs text-moss-300/60 mt-1 md:hidden">4 days · €250</p></div>
+            <div class="md:col-span-4 text-moss-100/80">July 16–19, 2026</div>
+            <div class="md:col-span-2 font-serif text-ember-400 text-lg hidden md:block">€250</div>
+            <div class="md:col-span-1 md:text-right"><span class="text-ember-400 group-hover:text-ember-500 text-sm">Book →</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-2 gap-6">
+        <div class="bg-moss-900/40 border border-moss-800 rounded-2xl p-6">
+          <h4 class="font-serif text-lg text-ember-400 mb-2">What's included</h4>
+          <p class="text-sm text-moss-100/70">Food, course materials, and on-site camping. Tell us about any food allergies or special dietary needs when you book.</p>
+        </div>
+        <div class="bg-moss-900/40 border border-moss-800 rounded-2xl p-6">
+          <h4 class="font-serif text-lg text-ember-400 mb-2">Cancellation policy</h4>
+          <p class="text-sm text-moss-100/70">Cancel in writing 2+ weeks before the start date for a 75% refund. Later cancellations receive a credit for a future course.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section id="testimonial" class="py-32 bg-gradient-to-b from-moss-950 to-bark relative overflow-hidden">
+  <div class="absolute inset-0 opacity-20">
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-ember-500 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-moss-400 rounded-full blur-[120px]"></div>
+  </div>
+  <div class="relative max-w-4xl mx-auto px-6 text-center reveal">
+    <svg class="w-12 h-12 text-ember-400/40 mx-auto mb-8" fill="currentColor" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1zm12 0c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/></svg>
+    <p class="font-serif text-2xl md:text-3xl leading-snug text-moss-100/95 italic">
+      "I came for survival training, but the mysticism course was the one that changed everything. Tom weaves indigenous knowledge with practical expertise in a way that's invaluable — I left more attuned to the signals nature is constantly sending. Life-changing."
+    </p>
+    <div class="mt-8 flex items-center justify-center gap-3">
+      <div class="w-10 h-px bg-ember-400/50"></div>
+      <div>
+        <div class="font-serif text-lg text-ember-400">Charlotte</div>
+        <div class="text-xs text-moss-300/60 uppercase tracking-wider">USA · Nature Mysticism</div>
+      </div>
+      <div class="w-10 h-px bg-ember-400/50"></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos" class="py-32">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal">
+      <div>
+        <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-ember-400 mb-6">
+          <span class="w-8 h-px bg-ember-400"></span>
+          From the channel
+        </span>
+        <h2 class="font-serif text-4xl md:text-6xl leading-tight tracking-tight">
+          Skills, in <span class="italic text-ember-400">action</span>.
+        </h2>
+      </div>
+      <a href="https://www.youtube.com/@woodland-survival" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-ember-400 hover:text-ember-500 text-sm font-medium">
+        Subscribe on YouTube
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <a href="https://www.youtube.com/watch?v=oxSzwPlS3vA" target="_blank" rel="noopener" class="course-card group block bg-moss-900/60 border border-moss-800 rounded-2xl overflow-hidden reveal">
+        <div class="aspect-video bg-moss-800 relative overflow-hidden">
+          <img src="https://img.youtube.com/vi/oxSzwPlS3vA/hqdefault.jpg" alt="Making a Bottle Net" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+          <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/10 transition">
+            <div class="w-16 h-16 rounded-full bg-ember-500/90 flex items-center justify-center">
+              <svg class="w-7 h-7 text-bark ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-serif text-lg group-hover:text-ember-400 transition">Making a Bottle Net</h3>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=DsCNP44QcnM" target="_blank" rel="noopener" class="course-card group block bg-moss-900/60 border border-moss-800 rounded-2xl overflow-hidden reveal">
+        <div class="aspect-video bg-moss-800 relative overflow-hidden">
+          <img src="https://img.youtube.com/vi/DsCNP44QcnM/hqdefault.jpg" alt="Mentoring Foundation Course" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+          <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/10 transition">
+            <div class="w-16 h-16 rounded-full bg-ember-500/90 flex items-center justify-center">
+              <svg class="w-7 h-7 text-bark ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-serif text-lg group-hover:text-ember-400 transition">Mentoring Foundation Course</h3>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=4hwcspa-KaA" target="_blank" rel="noopener" class="course-card group block bg-moss-900/60 border border-moss-800 rounded-2xl overflow-hidden reveal">
+        <div class="aspect-video bg-moss-800 relative overflow-hidden">
+          <img src="https://img.youtube.com/vi/4hwcspa-KaA/hqdefault.jpg" alt="Fire Starting with Flint and Steel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+          <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/10 transition">
+            <div class="w-16 h-16 rounded-full bg-ember-500/90 flex items-center justify-center">
+              <svg class="w-7 h-7 text-bark ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-serif text-lg group-hover:text-ember-400 transition">Fire Starting with Flint & Steel</h3>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=knEDfjd5AP0" target="_blank" rel="noopener" class="course-card group block bg-moss-900/60 border border-moss-800 rounded-2xl overflow-hidden reveal">
+        <div class="aspect-video bg-moss-800 relative overflow-hidden">
+          <img src="https://img.youtube.com/vi/knEDfjd5AP0/hqdefault.jpg" alt="Fatwood Information" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+          <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/10 transition">
+            <div class="w-16 h-16 rounded-full bg-ember-500/90 flex items-center justify-center">
+              <svg class="w-7 h-7 text-bark ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-serif text-lg group-hover:text-ember-400 transition">Fatwood Information</h3>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=W341Cjb-xxU" target="_blank" rel="noopener" class="course-card group block bg-moss-900/60 border border-moss-800 rounded-2xl overflow-hidden reveal">
+        <div class="aspect-video bg-moss-800 relative overflow-hidden">
+          <img src="https://img.youtube.com/vi/W341Cjb-xxU/hqdefault.jpg" alt="Tree Climbing and Foraging" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+          <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/10 transition">
+            <div class="w-16 h-16 rounded-full bg-ember-500/90 flex items-center justify-center">
+              <svg class="w-7 h-7 text-bark ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-serif text-lg group-hover:text-ember-400 transition">Tree Climbing & Foraging</h3>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=HpaJRUH-d2Y" target="_blank" rel="noopener" class="course-card group block bg-moss-900/60 border border-moss-800 rounded-2xl overflow-hidden reveal">
+        <div class="aspect-video bg-moss-800 relative overflow-hidden">
+          <img src="https://img.youtube.com/vi/HpaJRUH-d2Y/hqdefault.jpg" alt="Survival Torch Crafting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+          <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/10 transition">
+            <div class="w-16 h-16 rounded-full bg-ember-500/90 flex items-center justify-center">
+              <svg class="w-7 h-7 text-bark ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-serif text-lg group-hover:text-ember-400 transition">Survival Torch Crafting</h3>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / BOOK -->
+<section id="contact" class="py-32 bg-moss-950 relative overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="https://www.woodland-survival.com/wp-content/uploads/2024/04/20211031_122004-scaled.jpg"
+         alt="" class="w-full h-full object-cover opacity-15"/>
+    <div class="absolute inset-0 bg-gradient-to-b from-moss-950 via-moss-950/90 to-moss-950"></div>
+  </div>
+
+  <div class="relative max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
+    <div class="reveal">
+      <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-ember-400 mb-6">
+        <span class="w-8 h-px bg-ember-400"></span>
+        Book your spot
+      </span>
+      <h2 class="font-serif text-4xl md:text-6xl leading-tight tracking-tight mb-8">
+        Step into the <span class="italic text-ember-400">forest</span>.
+      </h2>
+      <p class="text-lg text-moss-100/75 leading-relaxed mb-10">
+        Send us a note and we'll confirm your dates, send the equipment list and exact meeting point. For booking we need: your name, email, phone, nationality, and (for non-Portugal residents) your VAT/ID number. Tell us about any food allergies or dietary needs.
+      </p>
+
+      <div class="space-y-6">
+        <a href="mailto:info@woodland-survival.com" class="flex items-start gap-4 p-5 rounded-2xl bg-moss-900/60 border border-moss-800 hover:border-ember-400/50 transition group">
+          <div class="w-12 h-12 rounded-full bg-moss-800 flex items-center justify-center flex-shrink-0 group-hover:bg-ember-500 transition">
+            <svg class="w-5 h-5 text-ember-400 group-hover:text-bark transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div>
+            <div class="text-xs uppercase tracking-wider text-moss-300/60 mb-1">Email</div>
+            <div class="text-moss-100 group-hover:text-ember-400 transition">info@woodland-survival.com</div>
+          </div>
+        </a>
+
+        <a href="tel:+351934973250" class="flex items-start gap-4 p-5 rounded-2xl bg-moss-900/60 border border-moss-800 hover:border-ember-400/50 transition group">
+          <div class="w-12 h-12 rounded-full bg-moss-800 flex items-center justify-center flex-shrink-0 group-hover:bg-ember-500 transition">
+            <svg class="w-5 h-5 text-ember-400 group-hover:text-bark transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </div>
+          <div>
+            <div class="text-xs uppercase tracking-wider text-moss-300/60 mb-1">Phone · WhatsApp</div>
+            <div class="text-moss-100 group-hover:text-ember-400 transition">(+351) 934 973 250</div>
+          </div>
+        </a>
+
+        <div class="flex items-start gap-4 p-5 rounded-2xl bg-moss-900/60 border border-moss-800">
+          <div class="w-12 h-12 rounded-full bg-moss-800 flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-ember-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <div class="text-xs uppercase tracking-wider text-moss-300/60 mb-1">Where</div>
+            <div class="text-moss-100">Baixo Alentejo, Southern Portugal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-3 mt-10">
+        <a href="https://www.facebook.com/profile.php?id=100092333916207" target="_blank" rel="noopener" aria-label="Facebook" class="w-11 h-11 rounded-full border border-moss-700 hover:border-ember-400 hover:text-ember-400 flex items-center justify-center transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@woodland-survival" target="_blank" rel="noopener" aria-label="YouTube" class="w-11 h-11 rounded-full border border-moss-700 hover:border-ember-400 hover:text-ember-400 flex items-center justify-center transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Booking form -->
+    <div class="reveal">
+      <form action="mailto:info@woodland-survival.com" method="post" enctype="text/plain"
+            class="bg-moss-900/70 backdrop-blur border border-moss-800 rounded-3xl p-8 space-y-5">
+        <h3 class="font-serif text-2xl mb-2">Send a booking request</h3>
+        <p class="text-sm text-moss-100/60 mb-4">This opens your email client with the message pre-filled.</p>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-moss-300/70 mb-2">First name <span class="text-ember-400">*</span></label>
+            <input required type="text" name="first_name"
+                   class="w-full bg-moss-950/60 border border-moss-700 rounded-xl px-4 py-3 text-moss-100 placeholder-moss-400/40 focus:border-ember-400 focus:outline-none transition"
+                   placeholder="Your first name"/>
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-moss-300/70 mb-2">Last name</label>
+            <input type="text" name="last_name"
+                   class="w-full bg-moss-950/60 border border-moss-700 rounded-xl px-4 py-3 text-moss-100 placeholder-moss-400/40 focus:border-ember-400 focus:outline-none transition"
+                   placeholder="Your last name"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-moss-300/70 mb-2">Email <span class="text-ember-400">*</span></label>
+          <input required type="email" name="email"
+                 class="w-full bg-moss-950/60 border border-moss-700 rounded-xl px-4 py-3 text-moss-100 placeholder-moss-400/40 focus:border-ember-400 focus:outline-none transition"
+                 placeholder="you@example.com"/>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-moss-300/70 mb-2">Phone</label>
+            <input type="tel" name="phone"
+                   class="w-full bg-moss-950/60 border border-moss-700 rounded-xl px-4 py-3 text-moss-100 placeholder-moss-400/40 focus:border-ember-400 focus:outline-none transition"
+                   placeholder="+351 ..."/>
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-moss-300/70 mb-2">Nationality</label>
+            <input type="text" name="nationality"
+                   class="w-full bg-moss-950/60 border border-moss-700 rounded-xl px-4 py-3 text-moss-100 placeholder-moss-400/40 focus:border-ember-400 focus:outline-none transition"
+                   placeholder="e.g. Portuguese"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-moss-300/70 mb-2">Course</label>
+          <select name="course"
+                  class="w-full bg-moss-950/60 border border-moss-700 rounded-xl px-4 py-3 text-moss-100 focus:border-ember-400 focus:outline-none transition">
+            <option>Survival Intro — March 28–29, 2026 (€125)</option>
+            <option>Bushcraft — April 9–12, 2026 (€250)</option>
+            <option>Survival 1 — May 1–4, 2026 (€250)</option>
+            <option>Survival 2 — May 6–9, 2026 (€250)</option>
+            <option>Bushcraft — June 4–7, 2026 (€250)</option>
+            <option>Survival Intro — July 4–5, 2026 (€125)</option>
+            <option>Lakeside Survival — July 16–19, 2026 (€250)</option>
+            <option>Nature Awareness — dates on request</option>
+            <option>Nature Mysticism — dates on request</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-moss-300/70 mb-2">VAT / ID number <span class="text-moss-300/50 normal-case">(non-Portugal residents)</span></label>
+          <input type="text" name="vat"
+                 class="w-full bg-moss-950/60 border border-moss-700 rounded-xl px-4 py-3 text-moss-100 placeholder-moss-400/40 focus:border-ember-400 focus:outline-none transition"
+                 placeholder="VAT or national ID"/>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-moss-300/70 mb-2">Message · allergies · special requirements</label>
+          <textarea name="message" rows="4"
+                    class="w-full bg-moss-950/60 border border-moss-700 rounded-xl px-4 py-3 text-moss-100 placeholder-moss-400/40 focus:border-ember-400 focus:outline-none transition resize-none"
+                    placeholder="Anything we should know?"></textarea>
+        </div>
+
+        <button type="submit"
+                class="w-full bg-ember-500 hover:bg-ember-400 text-bark font-medium py-4 rounded-xl transition flex items-center justify-center gap-2">
+          Send booking request
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+
+        <p class="text-xs text-moss-300/50 text-center">
+          Or simply email <a href="mailto:info@woodland-survival.com" class="text-ember-400 hover:underline">info@woodland-survival.com</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-bark border-t border-moss-800/50 py-12">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8 items-center">
+    <div class="flex items-center gap-2">
+      <svg class="w-7 h-7 text-moss-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 14h4l-3 7 7-5 7 5-3-7h4z"/></svg>
+      <div>
+        <div class="font-serif text-lg">Woodland Survival</div>
+        <div class="text-xs text-moss-300/60">with Tom Kaltenbach</div>
+      </div>
+    </div>
+    <p class="text-center text-sm text-moss-300/60">
+      © <span id="year"></span> Woodland Survival · Baixo Alentejo, Portugal
+    </p>
+    <div class="flex md:justify-end gap-3">
+      <a href="https://www.facebook.com/profile.php?id=100092333916207" target="_blank" rel="noopener" aria-label="Facebook" class="w-9 h-9 rounded-full border border-moss-700 hover:border-ember-400 hover:text-ember-400 flex items-center justify-center transition">
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@woodland-survival" target="_blank" rel="noopener" aria-label="YouTube" class="w-9 h-9 rounded-full border border-moss-700 hover:border-ember-400 hover:text-ember-400 flex items-center justify-center transition">
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
